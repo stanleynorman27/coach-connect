@@ -1,0 +1,4975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>CoachConnect Pro - Complete Coaching Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Authentication Page Styles */
+        .auth-page {
+            display: none;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            align-items: flex-start;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .auth-page.active {
+            display: block;
+        }
+
+        /* Homepage Hero */
+        .homepage-hero {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .homepage-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #00CC99 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 255, 179, 0.4);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-hero-secondary:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 255, 179, 0.1);
+        }
+
+        /* Features Section */
+        .homepage-features {
+            padding: 5rem 2rem;
+            background: var(--bg-primary);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(0, 255, 179, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 255, 179, 0.1);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .feature-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: rgba(0, 255, 179, 0.2);
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* For Coaches Section */
+        .homepage-coaches-section {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.1) 0%, rgba(255, 51, 102, 0.05) 100%);
+            padding: 5rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .coaches-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .coaches-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--accent-secondary);
+        }
+
+        .coaches-text p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .coaches-benefits {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .coaches-benefits li {
+            padding: 0.75rem 0;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .benefit-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .btn-coach-signup {
+            background: var(--accent-secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-coach-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 51, 102, 0.4);
+        }
+
+        .coaches-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .placeholder-graphic {
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            color: var(--accent-secondary);
+        }
+
+        /* Profile Modal */
+        .profile-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s;
+        }
+
+        .profile-modal.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .profile-modal-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .profile-modal-close:hover {
+            background: var(--accent-secondary);
+            transform: rotate(90deg);
+        }
+
+        /* Photo Gallery Slider */
+        .profile-gallery {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        .gallery-slides {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+        }
+
+        .gallery-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--text-tertiary);
+            gap: 1rem;
+        }
+
+        .gallery-placeholder svg {
+            width: 100px;
+            height: 100px;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            pointer-events: none;
+        }
+
+        .gallery-nav button {
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            pointer-events: all;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-nav button:hover {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .gallery-nav button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .gallery-indicators {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .gallery-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-indicator.active {
+            background: var(--accent-primary);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Profile Details */
+        .profile-details {
+            padding: 2rem;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            gap: 2rem;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info .profile-title {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .profile-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .profile-tab {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .profile-tab.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-primary);
+        }
+
+        .profile-tab-content {
+            display: none;
+        }
+
+        .profile-tab-content.active {
+            display: block;
+        }
+
+        .profile-section {
+            margin-bottom: 2rem;
+        }
+
+        .profile-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .specialties-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .specialty-tag {
+            background: rgba(0, 255, 179, 0.1);
+            color: var(--accent-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .availability-item {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .availability-day {
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .availability-time {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toast.success {
+            border-left-color: var(--accent-primary);
+        }
+
+        .toast.info {
+            border-left-color: #00AAFF;
+        }
+
+        .toast.warning {
+            border-left-color: #FFB800;
+        }
+
+        .toast.error {
+            border-left-color: var(--accent-secondary);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .toast.success .toast-icon {
+            color: var(--accent-primary);
+        }
+
+        .toast.info .toast-icon {
+            color: #00AAFF;
+        }
+
+        .toast.warning .toast-icon {
+            color: #FFB800;
+        }
+
+        .toast.error .toast-icon {
+            color: var(--accent-secondary);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10002;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg-card);
+            border-top: 4px solid var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            margin-bottom: 2rem;
+        }
+
+        /* Coach Card Improvements */
+        .coach-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .coach-badge.verified {
+            background: var(--accent-primary);
+        }
+
+        .coach-badge.featured {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 255, 179, 0.3);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 30px rgba(0, 255, 179, 0.5);
+        }
+
+        /* Auth Forms Section */
+        .auth-forms-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+            padding: 2rem;
+        }
+
+        .auth-forms-section.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-weight: 300;
+        }
+
+        .auth-modal-close:hover {
+            background: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+            transform: rotate(90deg);
+        }
+
+        .auth-container {
+            max-width: 500px;
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            animation: slideUp 0.5s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            margin: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .auth-logo span {
+            color: var(--accent-primary);
+        }
+
+        .auth-logo p {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .auth-tab.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-form-group input,
+        .auth-form-group select {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .auth-form-group input:focus,
+        .auth-form-group select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 179, 0.1);
+        }
+
+        .auth-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .auth-checkbox label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .auth-submit {
+            width: 100%;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 179, 0.3);
+        }
+
+        .auth-submit:active {
+            transform: translateY(0);
+        }
+
+        .auth-divider {
+            text-align: center;
+            color: var(--text-tertiary);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .auth-divider::before {
+            left: 0;
+        }
+
+        .auth-divider::after {
+            right: 0;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .pricing-card.selected {
+            border-color: var(--accent-primary);
+            background: rgba(0, 255, 179, 0.05);
+        }
+
+        .pricing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-type {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .pricing-price span {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .account-type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .account-type-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .account-type-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .account-type-card.selected {
+            border-color: var(--accent-primary);
+            background: rgba(0, 255, 179, 0.05);
+        }
+
+        .account-type-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .account-type-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .account-type-desc {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .stripe-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        .main-app {
+            display: none;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        /* Developer Toolbar */
+        .dev-toolbar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+        }
+
+        .dev-toolbar.active {
+            display: block;
+        }
+
+        .dev-toolbar-header {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dev-toolbar-close {
+            background: transparent;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .dev-toolbar-close:hover {
+            color: var(--text-primary);
+        }
+
+        .dev-toolbar-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dev-toolbar button {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .dev-toolbar button:hover {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .dev-toolbar-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            font-size: 1.2rem;
+        }
+
+        .dev-toolbar-toggle.active {
+            display: flex;
+        }
+
+        .dev-toolbar-toggle:hover {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        :root {
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #141414;
+            --bg-card: #1A1A1A;
+            --accent-primary: #00FFB3;
+            --accent-secondary: #FF3366;
+            --accent-tertiary: #FFB800;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --text-tertiary: #707070;
+            --border: #2A2A2A;
+            --success: #00FF88;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        @supports (padding: max(0px)) {
+            nav {
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+            }
+        }
+
+        .nav-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            height: 60px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            flex: 1;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo span { color: var(--accent-primary); }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            align-items: stretch;
+            flex: 1;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-tab.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-primary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 179, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 255, 179, 0.1);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .view-toggle button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .view-toggle button.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 100px 2rem 2rem;
+            width: 100%;
+        }
+
+        @supports (padding: max(0px)) {
+            .container {
+                padding-left: max(2rem, env(safe-area-inset-left));
+                padding-right: max(2rem, env(safe-area-inset-right));
+            }
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, rgba(0, 255, 179, 0.05) 0%, rgba(255, 51, 102, 0.05) 100%);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Client Tabs */
+        .client-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .client-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .client-tab:hover {
+            background: rgba(0, 255, 179, 0.1);
+            color: var(--text-primary);
+        }
+
+        .client-tab.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .tab-badge {
+            background: var(--bg-primary);
+            color: var(--accent-primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .client-tab.active .tab-badge {
+            background: rgba(10, 10, 10, 0.3);
+            color: var(--bg-primary);
+        }
+
+        .client-tab-content {
+            display: none;
+        }
+
+        .client-tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* Comparison Grid */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .comparison-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                max-width: 100%;
+            }
+        }
+
+        .comparison-coach-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .comparison-remove {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-tertiary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .comparison-remove:hover {
+            background: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+            color: var(--bg-primary);
+        }
+
+        .comparison-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .comparison-value {
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        .comparison-highlight {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .filter-bar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .filter-row:last-child { margin-bottom: 0; }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .view-mode-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .view-mode-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .view-mode-toggle button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .view-mode-toggle button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .view-mode-toggle button.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .specialty-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tag:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 255, 179, 0.1);
+        }
+
+        .tag.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .cards-container.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .coach-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .coach-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 60px rgba(0, 255, 179, 0.15);
+        }
+
+        .cards-container.list-view .coach-card {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .cards-container.list-view .coach-image {
+            width: 300px;
+            height: auto;
+        }
+
+        .cards-container.list-view .coach-info {
+            flex: 1;
+        }
+
+        .coach-image {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+        }
+
+        @media (max-width: 480px) {
+            .coach-image {
+                height: 280px;
+                min-height: 280px;
+            }
+        }
+
+        .coach-image::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .placeholder-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text-tertiary);
+            height: 100%;
+        }
+
+        .verified-badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .online-badge {
+            position: absolute;
+            top: 1rem; left: 1rem;
+            background: var(--success);
+            color: var(--bg-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .online-badge::before {
+            content: '●';
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .rating {
+            position: absolute;
+            bottom: 1rem; left: 1rem;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .rating .stars {
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+        }
+
+        .coach-info { padding: 1.5rem; }
+
+        .coach-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .coach-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .coach-title {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .price-info { text-align: right; }
+
+        .price {
+            background: var(--bg-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+        }
+
+        .response-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .coach-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            background: rgba(255, 184, 0, 0.1);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+            color: var(--accent-tertiary);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .coach-specialties {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .specialty-badge {
+            background: rgba(0, 255, 179, 0.1);
+            border: 1px solid rgba(0, 255, 179, 0.3);
+            color: var(--accent-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .coach-location {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .coach-location::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23707070" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>') center/contain no-repeat;
+        }
+
+        .coach-bio {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .coach-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        .coach-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-connect {
+            flex: 1;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-connect:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 255, 179, 0.4);
+        }
+
+        .btn-save,
+        .btn-compare {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 10px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-save svg,
+        .btn-compare svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-save:hover {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        .btn-save.saved {
+            background: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+            color: var(--bg-primary);
+        }
+
+        .btn-compare:hover {
+            border-color: var(--accent-tertiary);
+            color: var(--accent-tertiary);
+        }
+
+        .btn-compare.comparing {
+            background: var(--accent-tertiary);
+            border-color: var(--accent-tertiary);
+            color: var(--bg-primary);
+        }
+
+        .comparison-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 1rem 2rem;
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .comparison-bar.active {
+            transform: translateY(0);
+        }
+
+        .comparison-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comparison-coaches {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .comparison-coach-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .comparison-coach-item button {
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-secondary);
+            transform: rotate(90deg);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .dashboard-change {
+            font-size: 0.85rem;
+            color: var(--success);
+            margin-top: 0.5rem;
+        }
+
+        .profile-editor {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links { 
+                gap: 1rem;
+            }
+
+            .view-toggle {
+                padding: 0.25rem;
+            }
+
+            .view-toggle button {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 { 
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cards-container.list-view .coach-card {
+                flex-direction: column;
+            }
+
+            .cards-container.list-view .coach-image {
+                width: 100%;
+                height: 320px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-row {
+                flex-direction: column;
+            }
+
+            .filter-group {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .view-mode-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .view-mode-toggle {
+                width: 100%;
+            }
+
+            .sort-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .sort-controls select {
+                flex: 1;
+            }
+
+            .client-tabs {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+
+            .client-tab {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .tab-badge {
+                font-size: 0.75rem;
+                padding: 0.15rem 0.45rem;
+            }
+
+            .coach-card {
+                border-radius: 16px;
+            }
+
+            .coach-actions {
+                flex-wrap: wrap;
+            }
+
+            .btn-connect {
+                flex: 1 1 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .btn-save,
+            .btn-compare {
+                flex: 1;
+            }
+
+            .coach-stats {
+                gap: 1rem;
+            }
+
+            .stat-item {
+                flex: 1;
+            }
+
+            .stat-value {
+                font-size: 1.1rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .profile-editor {
+                padding: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                font-size: 16px; /* Prevents iOS zoom */
+            }
+
+            .modal-content {
+                margin: 0.5rem;
+                max-height: 95vh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .comparison-bar {
+                padding: 0.75rem 1rem;
+            }
+
+            .comparison-coaches {
+                flex-direction: column;
+                gap: 0.5rem;
+                max-height: 150px;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .comparison-coach-item {
+                width: 100%;
+            }
+
+            nav {
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-content {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                height: auto;
+            }
+
+            .nav-left {
+                flex: 1 1 100%;
+                flex-direction: column;
+                gap: 0;
+                align-items: stretch;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-tab {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+                flex-shrink: 0;
+            }
+
+            #logoutContainer {
+                padding: 0.75rem 0 !important;
+                margin-left: 0 !important;
+                border-top: 1px solid var(--border);
+                justify-content: space-between;
+            }
+
+            .nav-right {
+                flex: 1 1 100%;
+                justify-content: space-between;
+                padding: 0.75rem 0 0 0;
+                border-top: 1px solid var(--border);
+            }
+
+            .container {
+                padding: 80px 1rem 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero div {
+                font-size: 0.85rem !important;
+                padding: 0.75rem !important;
+            }
+
+            .filter-bar {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .coach-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .price-info {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .price {
+                margin-bottom: 0;
+            }
+
+            .coach-specialties {
+                gap: 0.4rem;
+            }
+
+            .specialty-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .coach-bio {
+                font-size: 0.9rem;
+                -webkit-line-clamp: 2;
+            }
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Touch-friendly improvements for mobile devices */
+        @media (hover: none) and (pointer: coarse) {
+            .btn-primary,
+            .btn-secondary,
+            .btn-connect,
+            .btn-save,
+            .btn-compare,
+            .client-tab {
+                min-height: 44px;
+            }
+
+            .btn-save,
+            .btn-compare {
+                min-width: 44px;
+            }
+
+            .filter-group select,
+            .filter-group input {
+                min-height: 44px;
+            }
+
+            .view-mode-toggle button {
+                min-height: 40px;
+                min-width: 60px;
+            }
+
+            .comparison-remove {
+                min-width: 40px;
+                min-height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 90px 1rem 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .filter-bar {
+                padding: 1rem;
+            }
+
+            .coach-name {
+                font-size: 1.25rem;
+            }
+
+            .coach-title {
+                font-size: 0.85rem;
+            }
+
+            .price {
+                padding: 0.4rem 0.8rem;
+            }
+
+            .price span {
+                font-size: 1rem;
+            }
+
+            .coach-bio {
+                font-size: 0.9rem;
+            }
+
+            .specialty-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .dashboard-value {
+                font-size: 2rem;
+            }
+
+            .dashboard-card h3 {
+                font-size: 0.75rem;
+            }
+
+            .client-tab {
+                font-size: 0.85rem;
+                padding: 0.65rem 0.75rem;
+            }
+
+            .tab-badge {
+                font-size: 0.75rem;
+                padding: 0.15rem 0.5rem;
+            }
+
+            .comparison-row {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: left;
+            }
+
+            .comparison-value {
+                text-align: left;
+            }
+
+            .view-mode-toggle button {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.75rem;
+            }
+
+            .view-mode-toggle button svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .auth-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .auth-modal-close {
+                top: 1rem;
+                right: 1rem;
+                width: 44px;
+                height: 44px;
+                font-size: 1.5rem;
+            }
+
+            .auth-forms-section {
+                padding: 1rem;
+            }
+
+            .auth-logo h1 {
+                font-size: 2rem;
+            }
+
+            .account-type-selector {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .account-type-card {
+                padding: 1.25rem;
+            }
+
+            .account-type-icon {
+                font-size: 2.5rem;
+            }
+
+            .pricing-card {
+                padding: 1.5rem;
+            }
+
+            .pricing-price {
+                font-size: 1.5rem;
+            }
+
+            .auth-form-group input,
+            .auth-form-group select {
+                font-size: 16px;
+            }
+
+            /* Homepage mobile styles */
+            .homepage-hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .coaches-content {
+                grid-template-columns: 1fr;
+            }
+
+            .coaches-image {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .homepage-features {
+                padding: 3rem 1.5rem;
+            }
+
+            .homepage-coaches-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .profile-modal-content {
+                margin: 1rem;
+                border-radius: 12px;
+            }
+
+            .profile-gallery {
+                height: 300px;
+            }
+
+            .profile-details {
+                padding: 1.5rem;
+            }
+
+            .profile-header {
+                flex-direction: column;
+            }
+
+            .profile-stats {
+                gap: 1rem;
+            }
+
+            .profile-stat-value {
+                font-size: 1.2rem;
+            }
+
+            .profile-actions {
+                width: 100%;
+            }
+
+            .profile-actions button {
+                flex: 1;
+            }
+
+            .profile-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .profile-tab {
+                white-space: nowrap;
+            }
+
+            .availability-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+
+            .gallery-nav button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                padding: 100px 1.5rem 1.5rem;
+            }
+
+            .filter-group {
+                min-width: 180px;
+                flex: 1 1 calc(50% - 0.5rem);
+            }
+
+            .client-tab {
+                font-size: 0.95rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .view-toggle button {
+                font-size: 0.9rem;
+                padding: 0.65rem 1.25rem;
+            }
+        }
+
+        @media (min-width: 1025px) and (max-width: 1366px) {
+            .cards-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1367px) {
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            }
+
+            .comparison-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Landscape mobile adjustments */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero {
+                padding: 1.5rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .coach-image {
+                height: 250px;
+            }
+
+            .modal-content {
+                max-height: 85vh;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .coach-card:hover {
+                transform: none;
+            }
+
+            .btn-primary:hover,
+            .btn-secondary:hover,
+            .btn-save:hover,
+            .btn-compare:hover {
+                transform: none;
+            }
+
+            .tag:hover {
+                background: var(--bg-card);
+                border-color: var(--border);
+            }
+
+            /* Increase touch targets */
+            .btn-save,
+            .btn-compare {
+                min-width: 48px;
+                min-height: 48px;
+            }
+
+            .client-tab {
+                min-height: 48px;
+            }
+
+            .view-mode-toggle button {
+                min-height: 44px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            nav,
+            .client-tabs,
+            .filter-bar,
+            .view-mode-bar,
+            .comparison-bar,
+            .coach-actions {
+                display: none;
+            }
+
+            .coach-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .container {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <!-- Authentication Page -->
+    <div class="auth-page active" id="authPage">
+        <!-- Hero Section -->
+        <div class="homepage-hero">
+            <div class="homepage-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Find Your Perfect Coach</h1>
+                    <p class="hero-subtitle">Connect with verified fitness professionals who match your goals, location, and budget. Transform your fitness journey today.</p>
+                    <div class="hero-cta">
+                        <button onclick="switchAuthTab('signup')" class="btn-hero-primary">Get Started Free</button>
+                        <button onclick="switchAuthTab('signin')" class="btn-hero-secondary">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="homepage-features">
+            <div class="homepage-container">
+                <h2 class="section-title">Why Choose CoachConnect?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        <h3>Smart Matching</h3>
+                        <p>Advanced filters help you find coaches by specialty, location, price, and availability</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <h3>Verified Professionals</h3>
+                        <p>All coaches are verified with certifications, experience, and client reviews</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h3>Transparent Pricing</h3>
+                        <p>Compare rates, packages, and find coaches that fit your budget</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/>
+                            </svg>
+                        </div>
+                        <h3>Compare & Choose</h3>
+                        <p>Side-by-side comparison of up to 3 coaches to make the best decision</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                        </div>
+                        <h3>Track Progress</h3>
+                        <p>Save favorites, manage bookings, and track your fitness journey</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <h3>Online & In-Person</h3>
+                        <p>Choose from local coaches or connect with professionals worldwide online</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- For Coaches Section -->
+        <div class="homepage-coaches-section">
+            <div class="homepage-container">
+                <div class="coaches-content">
+                    <div class="coaches-text">
+                        <h2>Are You a Coach?</h2>
+                        <p>Join CoachConnect and grow your client base with our powerful platform</p>
+                        <ul class="coaches-benefits">
+                            <li><span class="benefit-check">✓</span> Create your professional profile</li>
+                            <li><span class="benefit-check">✓</span> Connect with motivated clients</li>
+                            <li><span class="benefit-check">✓</span> Manage bookings and analytics</li>
+                            <li><span class="benefit-check">✓</span> Only £5/month - 14 days free trial</li>
+                        </ul>
+                        <button onclick="selectAccountType('coach'); switchAuthTab('signup');" class="btn-coach-signup">Start Your Free Trial</button>
+                    </div>
+                    <div class="coaches-image">
+                        <div class="placeholder-graphic">
+                            <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                                <path d="M12 12v9"/>
+                                <path d="M8 16l4-4 4 4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Forms Section -->
+        <div class="auth-forms-section" id="authFormsSection">
+            <button class="auth-modal-close" onclick="closeAuthModal()">×</button>
+            <div class="auth-container">
+            <div class="auth-logo">
+                <h1>Coach<span>Connect</span></h1>
+                <p>Your complete coaching platform</p>
+            </div>
+
+            <!-- Auth Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</button>
+                <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form class="auth-form active" id="signinForm" onsubmit="handleSignIn(event)">
+                <div class="auth-form-group">
+                    <label>Email</label>
+                    <input type="email" id="signinEmail" placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" id="signinPassword" placeholder="Enter your password" required>
+                </div>
+
+                <div class="auth-checkbox">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <button type="submit" class="auth-submit">Sign In</button>
+
+                <div style="text-align: center;">
+                    <a href="#" style="color: var(--accent-primary); text-decoration: none; font-size: 0.9rem;">Forgot password?</a>
+                </div>
+            </form>
+
+            <!-- Sign Up Form -->
+            <div class="auth-form" id="signupForm">
+                <!-- Account Type Selection -->
+                <div class="account-type-selector">
+                    <div class="account-type-card" id="clientTypeCard" onclick="selectAccountType('client')">
+                        <div class="account-type-icon">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                            </svg>
+                        </div>
+                        <div class="account-type-title">Client</div>
+                        <div class="account-type-desc">Find coaches</div>
+                    </div>
+                    <div class="account-type-card selected" id="coachTypeCard" onclick="selectAccountType('coach')">
+                        <div class="account-type-icon">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="account-type-title">Coach</div>
+                        <div class="account-type-desc">List your services</div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="accountType" value="coach">
+
+                <div class="auth-form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name">
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="your.email@example.com">
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password (min. 8 characters)">
+                </div>
+
+                <!-- Coach-specific fields -->
+                <div id="coachFields">
+                    <div class="pricing-card selected">
+                        <div class="pricing-header">
+                            <div class="pricing-type">Coach Subscription</div>
+                            <div class="pricing-price">£5<span>/month</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Create your professional profile</li>
+                            <li>Unlimited client connections</li>
+                            <li>Analytics dashboard</li>
+                            <li>Message clients directly</li>
+                            <li>Booking management</li>
+                            <li>Payment processing (2.9% + 30p)</li>
+                        </ul>
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label>Professional Title</label>
+                        <input type="text" id="coachTitle" placeholder="e.g., Personal Trainer, Yoga Instructor">
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label>Specialization</label>
+                        <select id="coachSpecialty">
+                            <option value="">Select your specialty</option>
+                            <option value="strength">Strength Training</option>
+                            <option value="cardio">Cardio & Endurance</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="pilates">Pilates</option>
+                            <option value="nutrition">Nutrition</option>
+                            <option value="sports">Sports Coaching</option>
+                            <option value="boxing">Boxing/Combat Sports</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="auth-checkbox">
+                    <input type="checkbox" id="agreeTerms">
+                    <label for="agreeTerms">I agree to the Terms of Service and Privacy Policy</label>
+                </div>
+
+                <button type="button" class="auth-submit" id="signupButton" onclick="handleSignUpClick()">Start Free 14-Day Trial</button>
+
+                <div class="stripe-badge">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Secure payment powered by Stripe
+                </div>
+            </div>
+
+            <div class="auth-footer">
+                Demo Mode: All accounts are free for demonstration purposes
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <strong>Quick Demo Access:</strong>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap;">
+                        <button onclick="quickDemo('client')" style="flex: 1; min-width: 140px; background: var(--accent-primary); color: var(--bg-primary); border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-family: 'Outfit', sans-serif;">
+                            Demo as Client
+                        </button>
+                        <button onclick="quickDemo('coach')" style="flex: 1; min-width: 140px; background: var(--accent-secondary); color: white; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-family: 'Outfit', sans-serif;">
+                            Demo as Coach
+                        </button>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.5rem;">Skip sign-up and explore both interfaces instantly</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-modal-content">
+            <button class="profile-modal-close" onclick="closeProfileModal()">×</button>
+            
+            <!-- Photo Gallery -->
+            <div class="profile-gallery">
+                <div class="gallery-slides" id="gallerySlides">
+                    <!-- Slides will be inserted here -->
+                </div>
+                <div class="gallery-nav">
+                    <button onclick="previousSlide()" id="prevSlideBtn">‹</button>
+                    <button onclick="nextSlide()" id="nextSlideBtn">›</button>
+                </div>
+                <div class="gallery-indicators" id="galleryIndicators">
+                    <!-- Indicators will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="profile-details">
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <h2 id="profileName"></h2>
+                        <div class="profile-title" id="profileTitle"></div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value" id="profileRating"></div>
+                                <div class="profile-stat-label">Rating</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value" id="profileClients"></div>
+                                <div class="profile-stat-label">Clients</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value" id="profileExperience"></div>
+                                <div class="profile-stat-label">Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="alert('Booking system coming soon!')">Book Session</button>
+                        <button class="btn-secondary" onclick="alert('Messaging coming soon!')">Send Message</button>
+                    </div>
+                </div>
+
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="profile-tab active" onclick="switchProfileTab('about')">About</button>
+                    <button class="profile-tab" onclick="switchProfileTab('reviews')">Reviews</button>
+                    <button class="profile-tab" onclick="switchProfileTab('availability')">Availability</button>
+                </div>
+
+                <!-- About Tab -->
+                <div class="profile-tab-content active" id="aboutTab">
+                    <div class="profile-section">
+                        <h3>Specialties</h3>
+                        <div class="specialties-list" id="profileSpecialties"></div>
+                    </div>
+                    <div class="profile-section">
+                        <h3>Location</h3>
+                        <p id="profileLocation"></p>
+                    </div>
+                    <div class="profile-section">
+                        <h3>Pricing</h3>
+                        <p id="profilePrice"></p>
+                    </div>
+                    <div class="profile-section">
+                        <h3>Session Format</h3>
+                        <p id="profileFormat"></p>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="profile-tab-content" id="reviewsTab">
+                    <div class="profile-section">
+                        <h3>Client Reviews</h3>
+                        <p style="color: var(--text-secondary);">Review system coming soon! This coach has worked with <span id="reviewClientCount"></span> clients.</p>
+                    </div>
+                </div>
+
+                <!-- Availability Tab -->
+                <div class="profile-tab-content" id="availabilityTab">
+                    <div class="profile-section">
+                        <h3>Available Times</h3>
+                        <div class="availability-grid">
+                            <div class="availability-item">
+                                <div class="availability-day">Monday</div>
+                                <div class="availability-time">9AM - 5PM</div>
+                            </div>
+                            <div class="availability-item">
+                                <div class="availability-day">Tuesday</div>
+                                <div class="availability-time">9AM - 5PM</div>
+                            </div>
+                            <div class="availability-item">
+                                <div class="availability-day">Wednesday</div>
+                                <div class="availability-time">9AM - 5PM</div>
+                            </div>
+                            <div class="availability-item">
+                                <div class="availability-day">Thursday</div>
+                                <div class="availability-time">9AM - 5PM</div>
+                            </div>
+                            <div class="availability-item">
+                                <div class="availability-day">Friday</div>
+                                <div class="availability-time">9AM - 5PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="main-app" id="mainApp">
+    
+    <!-- Developer Toolbar -->
+    <div class="dev-toolbar-toggle" id="devToolbarToggle" onclick="toggleDevToolbar()">
+        ⚙️
+    </div>
+    
+    <div class="dev-toolbar" id="devToolbar">
+        <div class="dev-toolbar-header">
+            Developer Tools
+            <button class="dev-toolbar-close" onclick="toggleDevToolbar()">×</button>
+        </div>
+        <div class="dev-toolbar-buttons">
+            <button onclick="switchToView('client')">🔄 Switch to Client View</button>
+            <button onclick="switchToView('coach')">🔄 Switch to Coach View</button>
+            <button onclick="clearAllData()">🗑️ Clear All Data</button>
+            <button onclick="showAccountInfo()">ℹ️ Current Account Info</button>
+        </div>
+    </div>
+    
+    <nav>
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">Coach<span>Connect</span></div>
+                <div class="nav-tabs" id="mainNavTabs">
+                    <button class="nav-tab active" onclick="showClientTab('browse')" id="tabBrowse">Browse</button>
+                    <button class="nav-tab" onclick="showClientTab('favorites')" id="tabFavorites">
+                        Favourites <span class="tab-badge" id="favoritesCount" style="background: var(--bg-primary); color: var(--accent-primary); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.75rem; margin-left: 0.5rem; font-family: 'JetBrains Mono', monospace;">0</span>
+                    </button>
+                    <button class="nav-tab" onclick="showClientTab('compare')" id="tabCompare">
+                        Compare <span class="tab-badge" id="compareCount" style="background: var(--bg-primary); color: var(--accent-primary); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.75rem; margin-left: 0.5rem; font-family: 'JetBrains Mono', monospace;">0</span>
+                    </button>
+                    <button class="nav-tab" onclick="showClientTab('profile')" id="tabProfile">Profile</button>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="nav-links" id="navLinks">
+                    <!-- Logout button and account badge will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Client Section -->
+    <div id="clientSection" class="section active">
+        <div class="container">
+            <div class="hero" style="padding: 1.5rem 0; margin-bottom: 1.5rem;">
+                <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Find Your Perfect Coach</h1>
+                <p style="font-size: 0.95rem; margin-bottom: 0; max-width: 100%;">Connect with verified coaches who match your goals, location, and budget. Browse and filter coaches, view detailed profiles, compare side-by-side, and book sessions.</p>
+            </div>
+
+            <!-- Browse Tab -->
+            <div id="browseTab" class="client-tab-content active">
+
+            <div class="filter-bar">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Search</label>
+                        <input type="text" id="searchInput" placeholder="Search by name or specialty...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Sport / Specialty</label>
+                        <select id="sportFilter" onchange="filterCoaches()">
+                            <option value="">All Sports & Specialties</option>
+                            <optgroup label="Strength & Conditioning">
+                                <option value="strength">Strength Training</option>
+                                <option value="powerlifting">Powerlifting</option>
+                                <option value="olympic">Olympic Weightlifting</option>
+                                <option value="bodybuilding">Bodybuilding</option>
+                                <option value="crossfit">CrossFit</option>
+                                <option value="functional">Functional Fitness</option>
+                            </optgroup>
+                            <optgroup label="Cardio & Endurance">
+                                <option value="running">Running</option>
+                                <option value="marathon">Marathon Training</option>
+                                <option value="triathlon">Triathlon</option>
+                                <option value="cycling">Cycling</option>
+                                <option value="swimming">Swimming</option>
+                                <option value="rowing">Rowing</option>
+                            </optgroup>
+                            <optgroup label="Combat Sports">
+                                <option value="boxing">Boxing</option>
+                                <option value="kickboxing">Kickboxing</option>
+                                <option value="mma">MMA (Mixed Martial Arts)</option>
+                                <option value="muay-thai">Muay Thai</option>
+                                <option value="jiu-jitsu">Brazilian Jiu-Jitsu</option>
+                                <option value="judo">Judo</option>
+                                <option value="karate">Karate</option>
+                                <option value="taekwondo">Taekwondo</option>
+                                <option value="wrestling">Wrestling</option>
+                            </optgroup>
+                            <optgroup label="Team Sports">
+                                <option value="basketball">Basketball</option>
+                                <option value="soccer">Soccer</option>
+                                <option value="football">Football</option>
+                                <option value="baseball">Baseball</option>
+                                <option value="volleyball">Volleyball</option>
+                                <option value="hockey">Hockey</option>
+                                <option value="rugby">Rugby</option>
+                                <option value="lacrosse">Lacrosse</option>
+                            </optgroup>
+                            <optgroup label="Racquet Sports">
+                                <option value="tennis">Tennis</option>
+                                <option value="badminton">Badminton</option>
+                                <option value="squash">Squash</option>
+                                <option value="racquetball">Racquetball</option>
+                                <option value="table-tennis">Table Tennis</option>
+                            </optgroup>
+                            <optgroup label="Mind-Body">
+                                <option value="yoga">Yoga</option>
+                                <option value="pilates">Pilates</option>
+                                <option value="tai-chi">Tai Chi</option>
+                                <option value="meditation">Meditation</option>
+                                <option value="barre">Barre</option>
+                            </optgroup>
+                            <optgroup label="Dance & Movement">
+                                <option value="dance">Dance</option>
+                                <option value="ballet">Ballet</option>
+                                <option value="hip-hop">Hip Hop</option>
+                                <option value="zumba">Zumba</option>
+                                <option value="salsa">Salsa</option>
+                            </optgroup>
+                            <optgroup label="Outdoor & Adventure">
+                                <option value="hiking">Hiking</option>
+                                <option value="rock-climbing">Rock Climbing</option>
+                                <option value="skiing">Skiing</option>
+                                <option value="snowboarding">Snowboarding</option>
+                                <option value="surfing">Surfing</option>
+                                <option value="kayaking">Kayaking</option>
+                                <option value="mountain-biking">Mountain Biking</option>
+                            </optgroup>
+                            <optgroup label="Specialized Training">
+                                <option value="seniors">Seniors Fitness</option>
+                                <option value="youth">Youth Athletics</option>
+                                <option value="prenatal">Prenatal Fitness</option>
+                                <option value="postnatal">Postnatal Recovery</option>
+                                <option value="rehabilitation">Rehabilitation</option>
+                                <option value="mobility">Mobility Training</option>
+                                <option value="flexibility">Flexibility & Stretching</option>
+                            </optgroup>
+                            <optgroup label="Health & Wellness">
+                                <option value="nutrition">Nutrition Coaching</option>
+                                <option value="weight-loss">Weight Loss</option>
+                                <option value="wellness">Wellness Coaching</option>
+                                <option value="lifestyle">Lifestyle Coaching</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Location</label>
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="London">London</option>
+                            <option value="Manchester">Manchester</option>
+                            <option value="Birmingham">Birmingham</option>
+                            <option value="Glasgow">Glasgow</option>
+                            <option value="Bristol">Bristol</option>
+                            <option value="Edinburgh">Edinburgh</option>
+                            <option value="Online">Online Only</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <select id="priceFilter">
+                            <option value="">All Prices</option>
+                            <option value="0-50">$0 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-200">$100 - $200</option>
+                            <option value="200+">$200+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Session Type</label>
+                        <select id="sessionTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="one-on-one">1-on-1</option>
+                            <option value="group">Group</option>
+                            <option value="online">Online</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sort By</label>
+                        <select id="sortFilter" onchange="sortCoaches()">
+                            <option value="rating">Rating</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="experience">Experience</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-mode-bar">
+                <div class="view-mode-toggle">
+                    <button class="active" onclick="setViewMode('grid')" id="gridViewBtn" title="Grid View">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                        </svg>
+                        Grid
+                    </button>
+                    <button onclick="setViewMode('list')" id="listViewBtn" title="List View">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                            <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+                            <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                        </svg>
+                        List
+                    </button>
+                </div>
+            </div>
+
+            <div class="cards-container" id="cardsContainer"></div>
+            </div>
+
+            <!-- Favorites Tab -->
+            <div id="favoritesTab" class="client-tab-content">
+                <h2 style="margin-bottom: 2rem;">My Favorite Coaches</h2>
+                <div class="cards-container" id="favoritesContainer"></div>
+            </div>
+
+            <!-- My Profile Tab -->
+            <div id="profileTab" class="client-tab-content">
+                <h2 style="margin-bottom: 2rem;">My Client Profile</h2>
+                <div class="profile-editor">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="clientName" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="clientEmail" placeholder="your.email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="clientLocationInput" placeholder="City, State">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fitness Goals</label>
+                        <select id="clientGoals" multiple style="height: 120px;">
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="endurance">Improve Endurance</option>
+                            <option value="flexibility">Increase Flexibility</option>
+                            <option value="strength">Build Strength</option>
+                            <option value="sports-performance">Sports Performance</option>
+                            <option value="rehabilitation">Injury Rehabilitation</option>
+                            <option value="general-fitness">General Fitness</option>
+                            <option value="stress-management">Stress Management</option>
+                            <option value="nutrition">Nutrition Improvement</option>
+                        </select>
+                        <small style="color: var(--text-tertiary); margin-top: 0.5rem; display: block;">Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Experience Level</label>
+                        <select id="clientExperience">
+                            <option value="">Select your level</option>
+                            <option value="beginner">Beginner - New to fitness</option>
+                            <option value="intermediate">Intermediate - Some experience</option>
+                            <option value="advanced">Advanced - Experienced athlete</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Budget (per session)</label>
+                        <select id="clientBudget">
+                            <option value="">Select your budget</option>
+                            <option value="0-50">$0 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-150">$100 - $150</option>
+                            <option value="150-200">$150 - $200</option>
+                            <option value="200+">$200+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Session Type</label>
+                        <select id="clientSessionPreference" multiple style="height: 80px;">
+                            <option value="one-on-one">1-on-1 Training</option>
+                            <option value="group">Group Sessions</option>
+                            <option value="online">Online Coaching</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Availability</label>
+                        <select id="clientAvailability" multiple style="height: 100px;">
+                            <option value="weekday-morning">Weekday Mornings</option>
+                            <option value="weekday-afternoon">Weekday Afternoons</option>
+                            <option value="weekday-evening">Weekday Evenings</option>
+                            <option value="weekend-morning">Weekend Mornings</option>
+                            <option value="weekend-afternoon">Weekend Afternoons</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Notes</label>
+                        <textarea id="clientNotes" placeholder="Any injuries, preferences, or special requirements..."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn-primary" onclick="saveClientProfile()">Save Profile</button>
+                        <button class="btn-secondary" onclick="findMatchingCoaches()">Find Matching Coaches</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compare Tab -->
+            <div id="compareTab" class="client-tab-content">
+                <h2 style="margin-bottom: 2rem;">Compare Coaches</h2>
+                <div id="compareInstructions" style="text-align: center; padding: 4rem; color: var(--text-tertiary);">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 1rem;">
+                        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                    </svg>
+                    <h3 style="margin-bottom: 1rem;">No Coaches to Compare</h3>
+                    <p>Click the compare icon on coach cards to add them here.<br>You can compare up to 3 coaches at once.</p>
+                </div>
+                <div class="comparison-grid" id="compareContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coach Dashboard Section -->
+    <div id="coachSection" class="section">
+        <div class="container">
+            <div class="hero" style="padding: 1.5rem 0; margin-bottom: 1.5rem;">
+                <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Coach Dashboard</h1>
+                <p style="font-size: 0.95rem; margin-bottom: 0; max-width: 100%;">Manage your profile, track performance, and connect with clients. Edit your professional profile, view analytics on profile views and connection requests.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Profile Views</h3>
+                    <div class="dashboard-value">1,247</div>
+                    <div class="dashboard-change">↑ 23% this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Connection Requests</h3>
+                    <div class="dashboard-value">43</div>
+                    <div class="dashboard-change">↑ 12% this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Active Clients</h3>
+                    <div class="dashboard-value">28</div>
+                    <div class="dashboard-change">↑ 5 new this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Average Rating</h3>
+                    <div class="dashboard-value">4.9</div>
+                    <div class="dashboard-change">★★★★★</div>
+                </div>
+            </div>
+
+            <div class="profile-editor">
+                <h2 style="margin-bottom: 2rem;">Edit Your Profile</h2>
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="Sarah Martinez" id="coachName">
+                </div>
+
+                <div class="form-group">
+                    <label>Professional Title</label>
+                    <input type="text" value="Elite Strength & Conditioning Coach" id="coachTitle">
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="coachBio">10+ years experience training Olympic athletes and everyday fitness enthusiasts. Specializing in functional strength and sustainable lifestyle changes.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Specialties (comma separated)</label>
+                    <input type="text" value="Strength Training, CrossFit, Nutrition" id="coachSpecialties">
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" value="London, UK" id="coachLocation">
+                </div>
+
+                <div class="form-group">
+                    <label>Hourly Rate ($)</label>
+                    <input type="number" value="120" id="coachPrice">
+                </div>
+
+                <div class="form-group">
+                    <label>Years of Experience</label>
+                    <input type="number" value="12" id="coachExperience">
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+                    <button class="btn-secondary" onclick="alert('Profile preview coming soon!')">Preview Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Bar -->
+    <div class="comparison-bar" id="comparisonBar">
+        <div class="comparison-content">
+            <div class="comparison-coaches" id="comparisonCoaches"></div>
+            <button class="btn-primary" onclick="alert('Comparison feature - select 2-3 coaches to compare!')">Compare Coaches</button>
+        </div>
+    </div>
+
+    <script>
+        const coaches = [
+            {
+                id: 1, name: "Sarah Mitchell", title: "Elite Strength & Conditioning Coach",
+                specialties: ["Strength Training", "CrossFit", "Nutrition"],
+                location: "London, UK", coordinates: [51.5074, -0.1278],
+                price: 85, rating: 4.9, reviews: 187, verified: true, online: true,
+                responseTime: "< 2 hours", bio: "10+ years experience training Olympic athletes and everyday fitness enthusiasts.",
+                clients: 250, experience: 12, sessionTypes: ["one-on-one", "group", "online"],
+                format: "Online & In-Person"
+            },
+            {
+                id: 2, name: "Marcus Chen", title: "Boxing & Combat Sports Specialist",
+                specialties: ["Boxing", "Cardio", "Strength Training"],
+                location: "Manchester, UK", coordinates: [53.4808, -2.2426],
+                price: 70, rating: 4.8, reviews: 143, verified: true, online: false,
+                responseTime: "< 4 hours", bio: "Former professional boxer with a passion for teaching the sweet science.",
+                clients: 180, experience: 8, sessionTypes: ["one-on-one", "group"],
+                format: "In-Person Only"
+            },
+            {
+                id: 3, name: "Emily Rodriguez", title: "Yoga & Mindfulness Coach",
+                specialties: ["Yoga", "Pilates", "Nutrition"],
+                location: "Online", coordinates: [51.5074, -0.1278],
+                price: 55, rating: 5.0, reviews: 231, verified: true, online: true,
+                responseTime: "< 1 hour", bio: "Bringing balance to body and mind through yoga, meditation, and holistic wellness.",
+                clients: 320, experience: 15, sessionTypes: ["one-on-one", "group", "online"],
+                format: "Online Only"
+            },
+            {
+                id: 4, name: "James Wilson", title: "Sports Performance Coach",
+                specialties: ["Sports Coaching", "Strength Training", "Cardio"],
+                location: "Birmingham, UK", coordinates: [52.4862, -1.8904],
+                price: 95, rating: 4.9, reviews: 98, verified: true, online: false,
+                responseTime: "< 3 hours", bio: "Working with academy and university athletes to maximise their potential.",
+                clients: 120, experience: 10, sessionTypes: ["one-on-one", "group"],
+                format: "In-Person Only"
+            },
+            {
+                id: 5, name: "Nina Patel", title: "Nutrition & Wellness Expert",
+                specialties: ["Nutrition", "Yoga", "Pilates"],
+                location: "Online", coordinates: [51.5074, -0.1278],
+                price: 60, rating: 4.7, reviews: 165, verified: true, online: true,
+                responseTime: "< 2 hours", bio: "Registered dietitian helping clients build sustainable healthy habits.",
+                clients: 280, experience: 9, sessionTypes: ["one-on-one", "online"],
+                format: "Online Only"
+            },
+            {
+                id: 6, name: "Derek Thompson", title: "CrossFit & Functional Fitness",
+                specialties: ["CrossFit", "Strength Training", "Cardio"],
+                location: "Glasgow, UK", coordinates: [55.8642, -4.2518],
+                price: 75, rating: 4.8, reviews: 156, verified: true, online: false,
+                responseTime: "< 3 hours", bio: "High-intensity functional training for all fitness levels.",
+                clients: 195, experience: 7, sessionTypes: ["one-on-one", "group"],
+                format: "In-Person Only"
+            },
+            {
+                id: 7, name: "Amanda Lee", title: "Pilates & Core Specialist",
+                specialties: ["Pilates", "Yoga", "Strength Training"],
+                location: "Bristol, UK", coordinates: [51.4545, -2.5879],
+                price: 65, rating: 4.9, reviews: 201, verified: false, online: true,
+                responseTime: "< 5 hours", bio: "Classical Pilates instructor focused on alignment, core strength, and injury prevention.",
+                clients: 175, experience: 11, sessionTypes: ["one-on-one", "group", "online"],
+                format: "Online & In-Person"
+            },
+            {
+                id: 8, name: "Ryan Foster", title: "Endurance & Running Coach",
+                specialties: ["Cardio", "Sports Coaching", "Nutrition"],
+                location: "Edinburgh, UK", coordinates: [55.9533, -3.1883],
+                price: 58, rating: 4.6, reviews: 89, verified: true, online: true,
+                responseTime: "< 4 hours", bio: "Marathon runner and coach helping athletes reach their racing goals.",
+                clients: 140, experience: 6, sessionTypes: ["one-on-one", "group", "online"],
+                format: "Online & In-Person"
+            }
+        ];
+
+        let filteredCoaches = [...coaches];
+        let viewMode = 'grid';
+        let comparisonList = [];
+
+        // Client Tab Navigation
+        function showClientTab(tabName) {
+            console.log('Switching to client tab:', tabName);
+            
+            // Remove active from all content tabs
+            document.querySelectorAll('.client-tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Remove active from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+
+            // Activate the correct nav tab
+            const navTabMap = {
+                'browse': 'tabBrowse',
+                'favorites': 'tabFavorites',
+                'profile': 'tabProfile',
+                'compare': 'tabCompare'
+            };
+            
+            const navTabId = navTabMap[tabName];
+            const navTab = document.getElementById(navTabId);
+            if (navTab) {
+                navTab.classList.add('active');
+                console.log('Activated nav tab:', navTabId);
+            }
+            
+            // Activate the content tab
+            const contentTab = document.getElementById(tabName + 'Tab');
+            if (contentTab) {
+                contentTab.classList.add('active');
+                console.log('Activated content tab:', tabName + 'Tab');
+            }
+
+            // Update content based on tab
+            if (tabName === 'favorites') {
+                renderFavorites();
+            } else if (tabName === 'compare') {
+                renderComparison();
+            }
+        }
+
+        // Coach Tab Navigation Functions
+        function showCoachDashboard() {
+            console.log('Showing coach dashboard');
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            const dashTab = document.getElementById('tabDashboard');
+            if (dashTab) dashTab.classList.add('active');
+            
+            // Scroll to top of coach section
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCoachBookings() {
+            console.log('Showing coach bookings');
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            const bookingsTab = document.getElementById('tabBookings');
+            if (bookingsTab) bookingsTab.classList.add('active');
+            
+            showToast('Bookings management coming soon! View and manage all your client sessions.', 'info', 'Bookings');
+        }
+
+        function showCoachChat() {
+            console.log('Showing coach chat');
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            const chatTab = document.getElementById('tabChat');
+            if (chatTab) chatTab.classList.add('active');
+            
+            showToast('Chat feature coming soon! Message clients directly in real-time.', 'info', 'Chat');
+        }
+
+        // Render favorite coaches
+        function renderFavorites() {
+            const container = document.getElementById('favoritesContainer');
+            const favoriteCoaches = coaches.filter(coach => localStorage.getItem('saved_' + coach.id));
+
+            if (favoriteCoaches.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 4rem; color: var(--text-tertiary);">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 1rem;">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <h3 style="margin-bottom: 1rem;">No Favorites Yet</h3>
+                        <p>Click the heart icon on coach cards to save your favorites here.</p>
+                        <button class="btn-primary" style="margin-top: 1.5rem;" onclick="showClientTab('browse')">Browse Coaches</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.className = 'cards-container';
+            container.innerHTML = '';
+            
+            favoriteCoaches.forEach(coach => {
+                const card = document.createElement('div');
+                card.className = 'coach-card';
+                card.onclick = () => openProfileModal(coach);
+
+                const isComparing = comparisonList.find(c => c.id === coach.id);
+
+                card.innerHTML = `
+                    <div class="coach-image">
+                        <div class="placeholder-img">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                            </svg>
+                        </div>
+                        ${coach.verified ? '<div class="verified-badge">✓ VERIFIED</div>' : ''}
+                        ${coach.online ? '<div class="online-badge">ONLINE NOW</div>' : ''}
+                        <div class="rating">
+                            <span class="stars">★</span>
+                            <span>${coach.rating}</span>
+                            <span style="color: var(--text-tertiary);">(${coach.reviews})</span>
+                        </div>
+                    </div>
+                    <div class="coach-info">
+                        <div class="coach-header">
+                            <div>
+                                <div class="coach-name">${coach.name}</div>
+                                <div class="coach-title">${coach.title}</div>
+                            </div>
+                            <div class="price-info">
+                                <div class="price"><span>£${coach.price}</span>/hr</div>
+                                <div class="response-time">Responds ${coach.responseTime}</div>
+                            </div>
+                        </div>
+                        <div class="coach-badges">
+                            ${coach.sessionTypes.includes('online') ? '<span class="badge">Online Available</span>' : ''}
+                        </div>
+                        <div class="coach-specialties">
+                            ${coach.specialties.map(s => `<span class="specialty-badge">${s}</span>`).join('')}
+                        </div>
+                        <div class="coach-location">${coach.location}</div>
+                        <div class="coach-bio">${coach.bio}</div>
+                        <div class="coach-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${coach.clients}+</div>
+                                <div class="stat-label">Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${coach.experience}</div>
+                                <div class="stat-label">Years</div>
+                            </div>
+                        </div>
+                        <div class="coach-actions">
+                            <button class="btn-connect" onclick="event.stopPropagation(); alert('Booking ${coach.name}...')">Connect</button>
+                            <button class="btn-save saved" onclick="event.stopPropagation(); saveCoach(${coach.id})" title="Remove from favorites">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                            <button class="btn-compare ${isComparing ? 'comparing' : ''}" onclick="event.stopPropagation(); toggleComparison(${coach.id})" title="Add to comparison">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Render comparison view
+        function renderComparison() {
+            const container = document.getElementById('compareContainer');
+            const instructions = document.getElementById('compareInstructions');
+
+            if (comparisonList.length === 0) {
+                instructions.style.display = 'block';
+                container.innerHTML = '';
+                return;
+            }
+
+            instructions.style.display = 'none';
+            container.innerHTML = '';
+
+            comparisonList.forEach(coach => {
+                const card = document.createElement('div');
+                card.className = 'comparison-coach-card';
+
+                card.innerHTML = `
+                    <button class="comparison-remove" onclick="toggleComparison(${coach.id})">×</button>
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div class="placeholder-img" style="height: 150px; border-radius: 12px; background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center;">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                            </svg>
+                        </div>
+                        <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">${coach.name}</div>
+                        <div style="color: var(--text-secondary);">${coach.title}</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Price</div>
+                        <div class="comparison-value ${comparisonList.length > 1 && coach.price === Math.min(...comparisonList.map(c => c.price)) ? 'comparison-highlight' : ''}">£${coach.price}/hr</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Rating</div>
+                        <div class="comparison-value ${comparisonList.length > 1 && coach.rating === Math.max(...comparisonList.map(c => c.rating)) ? 'comparison-highlight' : ''}">${coach.rating} ★</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Experience</div>
+                        <div class="comparison-value ${comparisonList.length > 1 && coach.experience === Math.max(...comparisonList.map(c => c.experience)) ? 'comparison-highlight' : ''}">${coach.experience} years</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Clients</div>
+                        <div class="comparison-value ${comparisonList.length > 1 && coach.clients === Math.max(...comparisonList.map(c => c.clients)) ? 'comparison-highlight' : ''}">${coach.clients}+</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Reviews</div>
+                        <div class="comparison-value">${coach.reviews}</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Location</div>
+                        <div class="comparison-value">${coach.location}</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Response Time</div>
+                        <div class="comparison-value">${coach.responseTime}</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Specialties</div>
+                        <div class="comparison-value" style="text-align: right; font-size: 0.85rem;">${coach.specialties.join(', ')}</div>
+                    </div>
+                    <button class="btn-connect" style="width: 100%; margin-top: 1.5rem;" onclick="alert('Booking ${coach.name}...')">Book Now</button>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Save client profile
+        function saveClientProfile() {
+            const profile = {
+                name: document.getElementById('clientName').value,
+                email: document.getElementById('clientEmail').value,
+                location: document.getElementById('clientLocationInput').value,
+                goals: Array.from(document.getElementById('clientGoals').selectedOptions).map(o => o.value),
+                experience: document.getElementById('clientExperience').value,
+                budget: document.getElementById('clientBudget').value,
+                sessionPreference: Array.from(document.getElementById('clientSessionPreference').selectedOptions).map(o => o.value),
+                availability: Array.from(document.getElementById('clientAvailability').selectedOptions).map(o => o.value),
+                notes: document.getElementById('clientNotes').value
+            };
+
+            localStorage.setItem('clientProfile', JSON.stringify(profile));
+            showToast('Your profile has been saved successfully!', 'success');
+        }
+
+        // Load client profile
+        function loadClientProfile() {
+            const saved = localStorage.getItem('clientProfile');
+            if (!saved) return;
+
+            const profile = JSON.parse(saved);
+            document.getElementById('clientName').value = profile.name || '';
+            document.getElementById('clientEmail').value = profile.email || '';
+            document.getElementById('clientLocationInput').value = profile.location || '';
+            document.getElementById('clientExperience').value = profile.experience || '';
+            document.getElementById('clientBudget').value = profile.budget || '';
+            document.getElementById('clientNotes').value = profile.notes || '';
+
+            // Set multiple select values
+            if (profile.goals) {
+                Array.from(document.getElementById('clientGoals').options).forEach(option => {
+                    option.selected = profile.goals.includes(option.value);
+                });
+            }
+            if (profile.sessionPreference) {
+                Array.from(document.getElementById('clientSessionPreference').options).forEach(option => {
+                    option.selected = profile.sessionPreference.includes(option.value);
+                });
+            }
+            if (profile.availability) {
+                Array.from(document.getElementById('clientAvailability').options).forEach(option => {
+                    option.selected = profile.availability.includes(option.value);
+                });
+            }
+        }
+
+        // Find matching coaches based on profile
+        function findMatchingCoaches() {
+            const profile = JSON.parse(localStorage.getItem('clientProfile') || '{}');
+            
+            if (!profile.budget && !profile.sessionPreference && !profile.location) {
+                alert('Please fill out your profile first to find matching coaches.');
+                return;
+            }
+
+            // Apply filters based on profile
+            if (profile.location) {
+                document.getElementById('locationFilter').value = profile.location.includes('London') ? 'London' : 
+                                                                  profile.location.includes('Manchester') ? 'Manchester' :
+                                                                  profile.location.includes('Birmingham') ? 'Birmingham' :
+                                                                  profile.location.includes('Glasgow') ? 'Glasgow' : 
+                                                                  profile.location.includes('Bristol') ? 'Bristol' :
+                                                                  profile.location.includes('Edinburgh') ? 'Edinburgh' : '';
+            }
+            if (profile.budget) {
+                document.getElementById('priceFilter').value = profile.budget;
+            }
+            if (profile.sessionPreference && profile.sessionPreference.length > 0) {
+                document.getElementById('sessionTypeFilter').value = profile.sessionPreference[0];
+            }
+
+            // Filter and switch to browse tab
+            filterCoaches();
+            showClientTab('browse');
+            
+            alert('Showing coaches that match your profile preferences!');
+        }
+
+        // Update badge counts
+        function updateBadgeCounts() {
+            const favCount = coaches.filter(c => localStorage.getItem('saved_' + c.id)).length;
+            document.getElementById('favoritesCount').textContent = favCount;
+            document.getElementById('compareCount').textContent = comparisonList.length;
+        }
+
+        function showSection(section) {
+            const clientSection = document.getElementById('clientSection');
+            const coachSection = document.getElementById('coachSection');
+            
+            if (clientSection) clientSection.classList.remove('active');
+            if (coachSection) coachSection.classList.remove('active');
+            
+            if (section === 'client') {
+                if (clientSection) clientSection.classList.add('active');
+            } else {
+                if (coachSection) coachSection.classList.add('active');
+            }
+        }
+
+        function renderCoaches() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            container.className = `cards-container ${viewMode === 'list' ? 'list-view' : ''}`;
+
+            if (filteredCoaches.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 4rem; color: var(--text-tertiary);">No coaches found matching your criteria.</div>';
+                return;
+            }
+
+            filteredCoaches.forEach((coach, index) => {
+                const card = document.createElement('div');
+                card.className = 'coach-card';
+                card.onclick = () => openProfileModal(coach);
+
+                const isComparing = comparisonList.find(c => c.id === coach.id);
+
+                card.innerHTML = `
+                    <div class="coach-image">
+                        <div class="placeholder-img">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                            </svg>
+                        </div>
+                        ${coach.verified ? '<div class="verified-badge">✓ VERIFIED</div>' : ''}
+                        ${coach.online ? '<div class="online-badge">ONLINE NOW</div>' : ''}
+                        <div class="rating">
+                            <span class="stars">★</span>
+                            <span>${coach.rating}</span>
+                            <span style="color: var(--text-tertiary);">(${coach.reviews})</span>
+                        </div>
+                    </div>
+                    <div class="coach-info">
+                        <div class="coach-header">
+                            <div>
+                                <div class="coach-name">${coach.name}</div>
+                                <div class="coach-title">${coach.title}</div>
+                            </div>
+                            <div class="price-info">
+                                <div class="price"><span>£${coach.price}</span>/hr</div>
+                                <div class="response-time">Responds ${coach.responseTime}</div>
+                            </div>
+                        </div>
+                        <div class="coach-badges">
+                            ${coach.sessionTypes.includes('online') ? '<span class="badge">Online Available</span>' : ''}
+                        </div>
+                        <div class="coach-specialties">
+                            ${coach.specialties.map(s => `<span class="specialty-badge">${s}</span>`).join('')}
+                        </div>
+                        <div class="coach-location">${coach.location}</div>
+                        <div class="coach-bio">${coach.bio}</div>
+                        <div class="coach-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${coach.clients}+</div>
+                                <div class="stat-label">Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${coach.experience}</div>
+                                <div class="stat-label">Years</div>
+                            </div>
+                        </div>
+                        <div class="coach-actions">
+                            <button class="btn-connect" onclick="event.stopPropagation(); alert('Booking ${coach.name}...')">Connect</button>
+                            <button class="btn-save ${localStorage.getItem('saved_' + coach.id) ? 'saved' : ''}" onclick="event.stopPropagation(); saveCoach(${coach.id})" title="Save to favorites">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="${localStorage.getItem('saved_' + coach.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                            <button class="btn-compare ${isComparing ? 'comparing' : ''}" onclick="event.stopPropagation(); toggleComparison(${coach.id})" title="Add to comparison">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function filterCoaches() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sport = document.getElementById('sportFilter').value.toLowerCase();
+            const location = document.getElementById('locationFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            const sessionType = document.getElementById('sessionTypeFilter').value;
+
+            filteredCoaches = coaches.filter(coach => {
+                const matchesSearch = coach.name.toLowerCase().includes(searchTerm) ||
+                                    coach.title.toLowerCase().includes(searchTerm) ||
+                                    coach.specialties.some(s => s.toLowerCase().includes(searchTerm));
+                
+                const matchesSport = !sport || 
+                                    coach.specialties.some(s => s.toLowerCase().includes(sport)) ||
+                                    coach.title.toLowerCase().includes(sport);
+                
+                const matchesLocation = !location || coach.location.includes(location);
+                
+                let matchesPrice = true;
+                if (priceRange) {
+                    if (priceRange === '200+') {
+                        matchesPrice = coach.price >= 200;
+                    } else {
+                        const [min, max] = priceRange.split('-').map(Number);
+                        matchesPrice = coach.price >= min && coach.price <= max;
+                    }
+                }
+
+                const matchesSessionType = !sessionType || coach.sessionTypes.includes(sessionType);
+
+                return matchesSearch && matchesSport && matchesLocation && matchesPrice && matchesSessionType;
+            });
+
+            renderCoaches();
+        }
+
+        function sortCoaches() {
+            const sortBy = document.getElementById('sortFilter').value;
+            switch(sortBy) {
+                case 'rating': filteredCoaches.sort((a, b) => b.rating - a.rating); break;
+                case 'price-low': filteredCoaches.sort((a, b) => a.price - b.price); break;
+                case 'price-high': filteredCoaches.sort((a, b) => b.price - a.price); break;
+                case 'experience': filteredCoaches.sort((a, b) => b.experience - a.experience); break;
+            }
+            renderCoaches();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterCoaches);
+        document.getElementById('sportFilter').addEventListener('change', filterCoaches);
+        document.getElementById('locationFilter').addEventListener('change', filterCoaches);
+        document.getElementById('priceFilter').addEventListener('change', filterCoaches);
+        document.getElementById('sessionTypeFilter').addEventListener('change', filterCoaches);
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+            const cardsContainer = document.getElementById('cardsContainer');
+            
+            // Remove active from all buttons
+            if (gridBtn) gridBtn.classList.remove('active');
+            if (listBtn) listBtn.classList.remove('active');
+
+            if (mode === 'grid') {
+                if (gridBtn) gridBtn.classList.add('active');
+                if (cardsContainer) {
+                    cardsContainer.className = 'cards-container';
+                }
+            } else if (mode === 'list') {
+                if (listBtn) listBtn.classList.add('active');
+                if (cardsContainer) {
+                    cardsContainer.className = 'cards-container list-view';
+                }
+            }
+        }
+
+        function saveCoach(id) {
+            const saved = localStorage.getItem('saved_' + id);
+            if (saved) {
+                localStorage.removeItem('saved_' + id);
+                showToast('Coach removed from favorites', 'info');
+            } else {
+                localStorage.setItem('saved_' + id, 'true');
+                showToast('Coach saved to favorites!', 'success');
+            }
+            updateBadgeCounts();
+            renderCoaches();
+            
+            // If we're on the favorites tab, re-render it
+            if (document.getElementById('favoritesTab').classList.contains('active')) {
+                renderFavorites();
+            }
+        }
+
+        function toggleComparison(coachId) {
+            const coach = coaches.find(c => c.id === coachId);
+            const index = comparisonList.findIndex(c => c.id === coachId);
+            if (index > -1) {
+                comparisonList.splice(index, 1);
+            } else {
+                if (comparisonList.length >= 3) {
+                showToast('You can compare up to 3 coaches at a time', 'warning');
+                    return;
+                }
+                comparisonList.push(coach);
+            }
+            updateBadgeCounts();
+            updateComparisonBar();
+            renderCoaches();
+            
+            // If we're on favorites or compare tab, re-render
+            if (document.getElementById('favoritesTab').classList.contains('active')) {
+                renderFavorites();
+            }
+            if (document.getElementById('compareTab').classList.contains('active')) {
+                renderComparison();
+            }
+        }
+
+        function updateComparisonBar() {
+            const bar = document.getElementById('comparisonBar');
+            const container = document.getElementById('comparisonCoaches');
+            if (comparisonList.length === 0) {
+                bar.classList.remove('active');
+                return;
+            }
+            bar.classList.add('active');
+            container.innerHTML = comparisonList.map(coach => `
+                <div class="comparison-coach-item">
+                    <span>${coach.name}</span>
+                    <button onclick="toggleComparison(${coach.id})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function saveProfile() {
+            showToast('Profile updated successfully!', 'success', 'Changes Saved');
+        }
+
+        renderCoaches();
+        updateBadgeCounts();
+        loadClientProfile();
+
+        // Profile Modal Functions
+        let currentSlide = 0;
+        let currentCoach = null;
+
+        function openProfileModal(coach) {
+            currentCoach = coach;
+            currentSlide = 0;
+            
+            const modal = document.getElementById('profileModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Populate profile data
+            document.getElementById('profileName').textContent = coach.name;
+            document.getElementById('profileTitle').textContent = coach.title;
+            document.getElementById('profileRating').textContent = coach.rating;
+            document.getElementById('profileClients').textContent = coach.clients;
+            document.getElementById('profileExperience').textContent = `${coach.experience}yrs`;
+            document.getElementById('profileLocation').textContent = coach.location;
+            document.getElementById('profilePrice').textContent = coach.price;
+            document.getElementById('profileFormat').textContent = coach.format;
+            document.getElementById('reviewClientCount').textContent = coach.clients;
+            
+            // Populate specialties
+            const specialtiesContainer = document.getElementById('profileSpecialties');
+            specialtiesContainer.innerHTML = coach.specialties
+                .map(s => `<span class="specialty-tag">${s}</span>`)
+                .join('');
+            
+            // Generate gallery (sample photos/videos)
+            generateGallery(coach);
+        }
+
+        function generateGallery(coach) {
+            const slidesContainer = document.getElementById('gallerySlides');
+            const indicatorsContainer = document.getElementById('galleryIndicators');
+            
+            // Create sample slides (in real app, these would come from the coach's uploaded media)
+            const slides = [
+                { type: 'image', content: 'Profile Photo' },
+                { type: 'image', content: 'Training Session' },
+                { type: 'video', content: 'Introduction Video' },
+                { type: 'image', content: 'Gym Setup' },
+                { type: 'image', content: 'Client Success' }
+            ];
+            
+            slidesContainer.innerHTML = slides.map((slide, index) => `
+                <div class="gallery-slide">
+                    <div class="gallery-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            ${slide.type === 'video' ? 
+                                '<polygon points="5 3 19 12 5 21 5 3"/>' : 
+                                '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
+                            }
+                        </svg>
+                        <p>${slide.content}</p>
+                        <small style="color: var(--text-tertiary);">${slide.type === 'video' ? 'Video' : 'Photo'} ${index + 1} of ${slides.length}</small>
+                    </div>
+                </div>
+            `).join('');
+            
+            indicatorsContainer.innerHTML = slides.map((_, index) => `
+                <div class="gallery-indicator ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></div>
+            `).join('');
+            
+            updateSlideButtons();
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            currentSlide = 0;
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateGallery();
+            }
+        }
+
+        function nextSlide() {
+            const totalSlides = document.querySelectorAll('.gallery-slide').length;
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateGallery();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateGallery();
+        }
+
+        function updateGallery() {
+            const slidesContainer = document.getElementById('gallerySlides');
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update indicators
+            document.querySelectorAll('.gallery-indicator').forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+            
+            updateSlideButtons();
+        }
+
+        function updateSlideButtons() {
+            const totalSlides = document.querySelectorAll('.gallery-slide').length;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function switchProfileTab(tabName) {
+            document.querySelectorAll('.profile-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.profile-tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProfileModal();
+            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        // Close modal on background click
+        document.getElementById('profileModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'profileModal') closeProfileModal();
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'info', title = '') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>',
+                info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+                warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+                error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+            };
+            
+            const titles = {
+                success: title || 'Success',
+                info: title || 'Info',
+                warning: title || 'Warning',
+                error: title || 'Error'
+            };
+            
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type]}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${titles[type]}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Back to Top Button
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+        });
+
+        // Authentication Functions
+        let currentUser = null;
+
+        // Quick demo mode - skip sign-up
+        function quickDemo(type) {
+            console.log('Quick demo as:', type);
+            
+            // Clear any existing session to ensure fresh start
+            localStorage.removeItem('currentUser');
+            
+            currentUser = {
+                email: type === 'coach' ? 'demo.coach@example.com' : 'demo.client@example.com',
+                name: type === 'coach' ? 'Demo Coach' : 'Demo Client',
+                type: type,
+                title: type === 'coach' ? 'Certified Personal Trainer' : null,
+                specialty: type === 'coach' ? 'strength' : null
+            };
+
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Force page reload to ensure clean state
+            location.reload();
+        }
+
+        // Developer toolbar functions
+        function toggleDevToolbar() {
+            const toolbar = document.getElementById('devToolbar');
+            const toggle = document.getElementById('devToolbarToggle');
+            
+            if (!toolbar || !toggle) {
+                console.error('Developer toolbar elements not found');
+                return;
+            }
+            
+            if (toolbar.classList.contains('active')) {
+                toolbar.classList.remove('active');
+                toggle.style.display = 'flex';
+            } else {
+                toolbar.classList.add('active');
+                toggle.style.display = 'none';
+            }
+        }
+
+        function switchToView(newType) {
+            console.log('Switching to view:', newType);
+            
+            // Update current user type
+            currentUser.type = newType;
+            if (newType === 'coach') {
+                currentUser.title = 'Certified Personal Trainer';
+                currentUser.specialty = 'strength';
+            }
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Reload the page to apply changes
+            location.reload();
+        }
+
+        function clearAllData() {
+            if (confirm('Clear all saved data (favorites, profile, etc.)? This cannot be undone.')) {
+                localStorage.clear();
+                alert('All data cleared! Refreshing page...');
+                location.reload();
+            }
+        }
+
+        function showAccountInfo() {
+            const info = `
+Current Account:
+• Type: ${currentUser.type.toUpperCase()}
+• Name: ${currentUser.name}
+• Email: ${currentUser.email}
+${currentUser.title ? '• Title: ' + currentUser.title : ''}
+${currentUser.specialty ? '• Specialty: ' + currentUser.specialty : ''}
+            `;
+            alert(info);
+        }
+
+        function handleSignUpClick() {
+            console.log('Sign up button clicked');
+
+            // Get form values
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            const type = document.getElementById('accountType').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            console.log('Form values:', { name, email, password: '***', type, agreeTerms });
+
+            // Validate
+            if (!name) {
+                alert('Please enter your name');
+                return;
+            }
+
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email');
+                return;
+            }
+
+            if (!password || password.length < 8) {
+                alert('Password must be at least 8 characters');
+                return;
+            }
+
+            if (!agreeTerms) {
+                alert('Please agree to the Terms of Service');
+                return;
+            }
+
+            // Create user
+            currentUser = {
+                email: email,
+                name: name,
+                type: type,
+                title: type === 'coach' ? (document.getElementById('coachTitle').value || null) : null,
+                specialty: type === 'coach' ? (document.getElementById('coachSpecialty').value || null) : null
+            };
+
+            console.log('Created user:', currentUser);
+
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Show welcome message
+            if (type === 'coach') {
+                alert('Welcome ' + name + '! Your 14-day free trial has started.\n\nDemo Mode: No payment required.');
+            } else {
+                alert('Welcome ' + name + '! Your free client account is ready.');
+            }
+
+            // Show main app
+            showMainApp();
+        }
+
+        function switchAuthTab(tab) {
+            // Show auth forms section as modal
+            const authFormsSection = document.getElementById('authFormsSection');
+            if (authFormsSection) {
+                authFormsSection.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+            
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+
+            if (tab === 'signin') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('signinForm').classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+            }
+        }
+
+        function closeAuthModal() {
+            const authFormsSection = document.getElementById('authFormsSection');
+            if (authFormsSection) {
+                authFormsSection.classList.remove('active');
+                document.body.style.overflow = ''; // Restore scrolling
+            }
+        }
+
+        // Close auth modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+            }
+        });
+
+        // Close modal on background click
+        document.getElementById('authFormsSection')?.addEventListener('click', (e) => {
+            if (e.target.id === 'authFormsSection') {
+                closeAuthModal();
+            }
+        });
+
+        function selectAccountType(type) {
+            console.log('Selected account type:', type);
+            
+            document.getElementById('accountType').value = type;
+            
+            const clientCard = document.getElementById('clientTypeCard');
+            const coachCard = document.getElementById('coachTypeCard');
+            const coachFields = document.getElementById('coachFields');
+            const signupButton = document.getElementById('signupButton');
+            
+            clientCard.classList.remove('selected');
+            coachCard.classList.remove('selected');
+
+            if (type === 'client') {
+                clientCard.classList.add('selected');
+                coachFields.style.display = 'none';
+                signupButton.textContent = 'Create Free Account';
+                
+                // Remove required from coach fields when client is selected
+                const coachTitle = document.getElementById('coachTitle');
+                const coachSpecialty = document.getElementById('coachSpecialty');
+                if (coachTitle) coachTitle.removeAttribute('required');
+                if (coachSpecialty) coachSpecialty.removeAttribute('required');
+            } else {
+                coachCard.classList.add('selected');
+                coachFields.style.display = 'block';
+                signupButton.textContent = 'Start Free 14-Day Trial';
+            }
+        }
+
+        function handleSignIn(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+
+            // Demo mode - accept any credentials
+            currentUser = {
+                email: email,
+                type: 'client', // Default to client for sign in
+                name: email.split('@')[0]
+            };
+
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Show main app
+            showMainApp();
+        }
+
+        function handleSignUp(event) {
+            event.preventDefault();
+
+            try {
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const type = document.getElementById('accountType').value;
+
+                console.log('Creating account:', { name, email, type });
+
+                currentUser = {
+                    email: email,
+                    name: name,
+                    type: type,
+                    title: type === 'coach' ? (document.getElementById('coachTitle').value || null) : null,
+                    specialty: type === 'coach' ? (document.getElementById('coachSpecialty').value || null) : null
+                };
+
+                // Save to localStorage
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                if (type === 'coach') {
+                    // In a real app, this would integrate with Stripe
+                    alert('Welcome! Your 14-day free trial has started. You will be charged £5/month after the trial period.\n\nDemo Mode: No actual payment required.');
+                } else {
+                    alert('Welcome! Your free client account has been created.');
+                }
+
+                // Show main app
+                showMainApp();
+            } catch (error) {
+                console.error('Sign up error:', error);
+                alert('Error creating account. Please try again.');
+            }
+        }
+
+        function showMainApp() {
+            const authPage = document.getElementById('authPage');
+            const mainApp = document.getElementById('mainApp');
+            
+            if (!authPage || !mainApp) {
+                console.error('Auth page or main app not found');
+                return;
+            }
+            
+            authPage.classList.remove('active');
+            mainApp.classList.add('active');
+
+            console.log('Showing main app for user type:', currentUser.type);
+
+            const mainNavTabs = document.getElementById('mainNavTabs');
+            const clientHeroInfo = document.querySelector('#clientSection .hero div');
+            const coachHeroInfo = document.querySelector('#coachSection .hero div');
+
+            if (!mainNavTabs) {
+                console.error('Main nav tabs not found');
+                return;
+            }
+
+            if (currentUser.type === 'coach') {
+                // Coach account - show coach-specific tabs
+                showSection('coach');
+                
+                console.log('=== CREATING COACH TABS ===');
+                
+                // Replace nav tabs with coach tabs
+                mainNavTabs.innerHTML = `
+                    <button class="nav-tab active" onclick="showCoachDashboard()" id="tabDashboard">Dashboard</button>
+                    <button class="nav-tab" onclick="showCoachBookings()" id="tabBookings">Bookings</button>
+                    <button class="nav-tab" onclick="showCoachChat()" id="tabChat">Chat</button>
+                `;
+                
+                console.log('Coach tabs HTML set to:', mainNavTabs.innerHTML);
+                console.log('Number of coach tabs:', mainNavTabs.querySelectorAll('.nav-tab').length);
+                console.log('=== END COACH TABS ===');
+                
+                // Pre-fill coach profile
+                const coachTitleInput = document.getElementById('coachTitle');
+                const coachNameInput = document.getElementById('coachName');
+                
+                if (currentUser.title && coachTitleInput) {
+                    coachTitleInput.value = currentUser.title;
+                }
+                if (currentUser.name && coachNameInput) {
+                    coachNameInput.value = currentUser.name;
+                }
+            } else {
+                // Client account - show client tabs (already in HTML)
+                showSection('client');
+                showClientTab('browse');
+                
+                // Pre-fill client profile
+                const clientNameInput = document.getElementById('clientName');
+                const clientEmailInput = document.getElementById('clientEmail');
+                
+                if (currentUser.name && clientNameInput) {
+                    clientNameInput.value = currentUser.name;
+                }
+                if (currentUser.email && clientEmailInput) {
+                    clientEmailInput.value = currentUser.email;
+                }
+            }
+
+            // Add logout button and account info to nav
+            addLogoutButton();
+            
+            // Show developer toolbar
+            const devToggle = document.getElementById('devToolbarToggle');
+            if (devToggle) devToggle.classList.add('active');
+        }
+
+        function addLogoutButton() {
+            const navLeft = document.querySelector('.nav-left');
+            
+            if (!navLeft) {
+                console.error('Nav left container not found');
+                return;
+            }
+            
+            // Remove any existing logout elements
+            const existingLogout = document.getElementById('logoutContainer');
+            if (existingLogout) existingLogout.remove();
+            
+            // Create logout container
+            const logoutContainer = document.createElement('div');
+            logoutContainer.id = 'logoutContainer';
+            logoutContainer.style.cssText = 'display: flex; align-items: center; gap: 1rem; margin-left: auto; padding: 0 2rem;';
+            
+            // Add account type badge
+            const accountBadge = document.createElement('span');
+            accountBadge.style.cssText = 'background: rgba(0, 255, 179, 0.2); color: var(--accent-primary); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; white-space: nowrap;';
+            accountBadge.textContent = currentUser.type === 'coach' ? 'Coach' : 'Client';
+            logoutContainer.appendChild(accountBadge);
+            
+            // Add VISIBLE logout button with clear styling
+            const logoutBtn = document.createElement('button');
+            logoutBtn.textContent = 'Logout';
+            logoutBtn.onclick = handleLogout;
+            logoutBtn.style.cssText = `
+                padding: 0.65rem 1.25rem;
+                font-size: 0.9rem;
+                white-space: nowrap;
+                background: var(--accent-secondary);
+                border: 1px solid var(--accent-secondary);
+                color: white;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: 700;
+                font-family: "Outfit", sans-serif;
+                transition: all 0.3s;
+            `;
+            
+            // Add hover effect
+            logoutBtn.onmouseover = function() {
+                this.style.background = '#ff6688';
+                this.style.transform = 'translateY(-2px)';
+            };
+            logoutBtn.onmouseout = function() {
+                this.style.background = 'var(--accent-secondary)';
+                this.style.transform = 'translateY(0)';
+            };
+            
+            logoutContainer.appendChild(logoutBtn);
+
+            // Insert after nav tabs
+            navLeft.appendChild(logoutContainer);
+
+            console.log('Logout button added successfully to navigation');
+
+            // Disable logo click to prevent section switching
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.onclick = null;
+                logo.style.cursor = 'default';
+            }
+        }
+
+        function handleLogout() {
+            console.log('Logging out...');
+            
+            // Clear user data
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            
+            // Hide main app and show auth page
+            const mainApp = document.getElementById('mainApp');
+            const authPage = document.getElementById('authPage');
+            
+            if (mainApp) mainApp.classList.remove('active');
+            if (authPage) authPage.classList.add('active');
+            
+            // Reset forms
+            const signinForm = document.getElementById('signinForm');
+            if (signinForm) signinForm.reset();
+            
+            const signupName = document.getElementById('signupName');
+            const signupEmail = document.getElementById('signupEmail');
+            const signupPassword = document.getElementById('signupPassword');
+            const agreeTerms = document.getElementById('agreeTerms');
+            if (signupName) signupName.value = '';
+            if (signupEmail) signupEmail.value = '';
+            if (signupPassword) signupPassword.value = '';
+            if (agreeTerms) agreeTerms.checked = false;
+            
+            // Restore logo click
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.onclick = () => showSection('client');
+                logo.style.cursor = 'pointer';
+            }
+            
+            // Remove logout container
+            const logoutContainer = document.getElementById('logoutContainer');
+            if (logoutContainer) logoutContainer.remove();
+            
+            // Hide developer toolbar
+            const devToggle = document.getElementById('devToolbarToggle');
+            const devToolbar = document.getElementById('devToolbar');
+            if (devToggle) devToggle.classList.remove('active');
+            if (devToolbar) devToolbar.classList.remove('active');
+            
+            console.log('Logged out successfully - returned to homepage');
+        }
+
+        // Check if user is already logged in
+        function checkAuth() {
+            const saved = localStorage.getItem('currentUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                showMainApp();
+            }
+        }
+
+        // Run auth check on page load
+        checkAuth();
+
+        // Initialize account type selector
+        window.addEventListener('DOMContentLoaded', function() {
+            // Set coach as default
+            selectAccountType('coach');
+        });
+    </script>
+    </div>
+</body>
+</html>
